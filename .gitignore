@@ -51,3 +51,7 @@ env/
 .vscode/
 .idea/
 *.swp
+
+# Working output of the figure scripts; the copies that belong to the
+# paper live under results/<campaign>/figures/.
+figures/out/
