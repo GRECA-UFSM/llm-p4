@@ -350,21 +350,6 @@ figures/                  the rendered figures and their input CSVs
 The per-run ledgers (`cycles.jsonl`, `decisions.jsonl`, `ledger.jsonl` and the
 raw per-cycle dumps) are several gigabytes and are not tracked here.
 
-## Limitations
-
-- Single switch, single bottleneck. The P4 program marks DSCP; it does not
-  rate-limit or reroute, so the loop is observed as a marking decision and not
-  as a throughput outcome.
-- BMv2 is a software switch. Absolute latencies are dominated by inference, and
-  forwarding performance is not a result of this work.
-- The three repetitions share one deterministic workload and differ only in the
-  inference seed. They are repeats under different decoding seeds, not three
-  random traffic realizations.
-- Inference throughput varies between Ollama sessions by a factor of about
-  three on the same configuration, which is why the whole campaign is run in a
-  single session.
-- Six models at one point in time, served by one runtime on one GPU. Nothing
-  here generalizes to larger hosted models.
 
 ## Citation
 
@@ -372,8 +357,7 @@ The paper is under submission; this entry will be updated on acceptance.
 
 ```bibtex
 @misc{llmp4_2027,
-  title  = {From P4 Telemetry to LLM-Based Network Control:
-            The Role of Temporal Context},
+  title  = {When Does Temporal Context Help? Characterizing LLM-Based Network Control},
   note   = {Submitted to IEEE/IFIP NOMS 2027},
   year   = {2027}
 }
