@@ -1,0 +1,179 @@
+{
+  "spec_version": "screening_v1",
+  "policy_version": "noms_policy_v2",
+  "thr_mbps": 8.0,
+  "thr_dur_s": 15.0,
+  "provenance": "Prospective specification created for this campaign. The PDF does not document the ten screening inputs, so these values are NOT attributed to the article. They are controlled screening states, not measured campaign telemetry.",
+  "protocol": {
+    "context": "SO",
+    "serialization": "AF",
+    "seed": 42,
+    "n_requests": 10,
+    "model_state": "warm",
+    "dscp_table": "cleared before each case",
+    "timing": "preparation resets and readbacks excluded from the clock"
+  },
+  "note_obs_1": "obs=1, so the shared SO prompt must not synthesise prev_mbps or delta_mbps for these cases.",
+  "cases": [
+    {
+      "case_id": "S01",
+      "flow_id": 1001,
+      "five_tuple": {
+        "src": "10.0.1.1",
+        "sport": 9001,
+        "dst": "10.0.2.2",
+        "dport": 5001,
+        "proto": 17
+      },
+      "obs": 1,
+      "mbps": 0.5,
+      "avg_mbps": 0.5,
+      "dur_s": 10,
+      "expected_action": "allow"
+    },
+    {
+      "case_id": "S02",
+      "flow_id": 1001,
+      "five_tuple": {
+        "src": "10.0.1.1",
+        "sport": 9001,
+        "dst": "10.0.2.2",
+        "dport": 5001,
+        "proto": 17
+      },
+      "obs": 1,
+      "mbps": 15,
+      "avg_mbps": 15,
+      "dur_s": 10,
+      "expected_action": "allow"
+    },
+    {
+      "case_id": "S03",
+      "flow_id": 1001,
+      "five_tuple": {
+        "src": "10.0.1.1",
+        "sport": 9001,
+        "dst": "10.0.2.2",
+        "dport": 5001,
+        "proto": 17
+      },
+      "obs": 1,
+      "mbps": 15,
+      "avg_mbps": 15,
+      "dur_s": 20,
+      "expected_action": "mark"
+    },
+    {
+      "case_id": "S04",
+      "flow_id": 1001,
+      "five_tuple": {
+        "src": "10.0.1.1",
+        "sport": 9001,
+        "dst": "10.0.2.2",
+        "dport": 5001,
+        "proto": 17
+      },
+      "obs": 1,
+      "mbps": 8,
+      "avg_mbps": 8,
+      "dur_s": 20,
+      "expected_action": "allow"
+    },
+    {
+      "case_id": "S05",
+      "flow_id": 1001,
+      "five_tuple": {
+        "src": "10.0.1.1",
+        "sport": 9001,
+        "dst": "10.0.2.2",
+        "dport": 5001,
+        "proto": 17
+      },
+      "obs": 1,
+      "mbps": 15,
+      "avg_mbps": 15,
+      "dur_s": 15,
+      "expected_action": "allow"
+    },
+    {
+      "case_id": "S06",
+      "flow_id": 1001,
+      "five_tuple": {
+        "src": "10.0.1.1",
+        "sport": 9001,
+        "dst": "10.0.2.2",
+        "dport": 5001,
+        "proto": 17
+      },
+      "obs": 1,
+      "mbps": 8,
+      "avg_mbps": 8,
+      "dur_s": 15,
+      "expected_action": "allow"
+    },
+    {
+      "case_id": "S07",
+      "flow_id": 1001,
+      "five_tuple": {
+        "src": "10.0.1.1",
+        "sport": 9001,
+        "dst": "10.0.2.2",
+        "dport": 5001,
+        "proto": 17
+      },
+      "obs": 1,
+      "mbps": 7.999,
+      "avg_mbps": 7.999,
+      "dur_s": 30,
+      "expected_action": "allow"
+    },
+    {
+      "case_id": "S08",
+      "flow_id": 1001,
+      "five_tuple": {
+        "src": "10.0.1.1",
+        "sport": 9001,
+        "dst": "10.0.2.2",
+        "dport": 5001,
+        "proto": 17
+      },
+      "obs": 1,
+      "mbps": 8.001,
+      "avg_mbps": 8.001,
+      "dur_s": 15.001,
+      "expected_action": "mark"
+    },
+    {
+      "case_id": "S09",
+      "flow_id": 1001,
+      "five_tuple": {
+        "src": "10.0.1.1",
+        "sport": 9001,
+        "dst": "10.0.2.2",
+        "dport": 5001,
+        "proto": 17
+      },
+      "obs": 1,
+      "mbps": 0.5,
+      "avg_mbps": 0.5,
+      "dur_s": 60,
+      "expected_action": "allow"
+    },
+    {
+      "case_id": "S10",
+      "flow_id": 1001,
+      "five_tuple": {
+        "src": "10.0.1.1",
+        "sport": 9001,
+        "dst": "10.0.2.2",
+        "dport": 5001,
+        "proto": 17
+      },
+      "obs": 1,
+      "mbps": 15,
+      "avg_mbps": 15,
+      "dur_s": 60,
+      "expected_action": "mark"
+    }
+  ]
+}

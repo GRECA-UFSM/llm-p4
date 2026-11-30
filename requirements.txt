@@ -1,0 +1,18 @@
+# Python dependencies of the controller, the tests and the analysis pipeline.
+#
+#   pip3 install -r requirements.txt
+#
+# Mininet is NOT here: it is installed from source together with BMv2, and
+# `setup_deps.sh` registers it into the interpreter the controller runs under.
+# See docs/RUNNING.md for the testbed prerequisites.
+
+requests>=2.28           # Ollama /api/chat and /v1/systemone
+scapy>=2.5               # telemetry report parsing on the mirror interface
+matplotlib>=3.6          # figures/
+
+# P4Runtime helpers vendored under utils/ (p4lang tutorials).
+# protobuf is pinned: the generated *_pb2.py in utils/p4/ require the 3.20 API.
+protobuf==3.20.3
+googleapis-common-protos>=1.63
+grpcio>=1.48
+psutil>=5.9

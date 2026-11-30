@@ -1,0 +1,31 @@
+{
+	"time": 120,
+	"devices":[
+		{
+			"name":"s4",
+			"cmds":["mkdir -p ../testing/results/",
+				"cd ../testing/results/",
+				"tshark -f \"ip and udp and portrange 50000-60000 and not icmp\" -i s4-eth2 -i s4-eth3 -i s4-eth4 -w llm_real_output.pcapng -a duration:120 &"]
+		},
+		{
+			"name":"h5",
+			"cmds":["cd ../controller/",
+				"python3 llm_controller.py --iface h5-eth3 --switch-thrift 9093 --ollama-url http://10.0.5.1:11434 --model phi3 --interval 5 > llm_controller.log 2>&1 &"]
+		},
+		{
+			"name":"h1",
+			"cmds":["cd ../testing/node_communication/",
+				"python3 send.py -i ../traffic/h1_elephant_mice_traffic.txt &"]
+		},
+		{
+			"name":"h2",
+			"cmds":["cd ../testing/node_communication/",
+				"python3 send.py -i ../traffic/h2_elephant_mice_traffic.txt &"]
+		},
+		{
+			"name":"h3",
+			"cmds":["cd ../testing/node_communication/",
+				"python3 send.py -i ../traffic/h3_elephant_mice_traffic.txt &"]
+		}
+	]
+}

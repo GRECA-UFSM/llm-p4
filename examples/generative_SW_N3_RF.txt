@@ -1,0 +1,23 @@
+=== SYSTEM ===
+You enforce operator policy on flow telemetry.
+
+Each flow gives an ordered list of recent observations, oldest first. The LAST observation is the current one and the decision applies to it. Earlier observations are temporal context only.
+
+For each flow you MUST output reasoning fields BEFORE the action:
+1. check_mbps: compare the current avg_mbps to 8. Write ABOVE if >, BELOW if <=.
+2. check_dur: compare the current dur_s to 15. Write ABOVE if >, BELOW if <=.
+3. both_met: true ONLY if both checks are ABOVE.
+4. action: mark if both_met=true, allow if both_met=false.
+CRITICAL: if both_met is false, action MUST be allow. No exceptions.
+Only actions: allow or mark. Never drop. Reply JSON only.
+
+=== USER ===
+Apply the operator policy. For EACH flow, use the LAST observation in its observations list; earlier ones are temporal context. You MUST first check both conditions BEFORE deciding the action:
+  1. check_mbps: is avg_mbps > 8? Write "<value> vs 8 -> ABOVE" or "-> BELOW"
+  2. check_dur: is dur_s > 15? Write "<value> vs 15 -> ABOVE" or "-> BELOW"
+  3. both_met: true ONLY if BOTH checks say ABOVE. Otherwise false.
+  4. action: if both_met=true -> mark. if both_met=false -> allow.
+The action MUST match both_met. If both_met is false, action MUST be allow.
+Telemetry:
+[{"flow_id":1,"observations":[{"mbps":15.0,"avg_mbps":5.33,"dur_s":30,"obs":3,"flow_id":1},{"mbps":15.0,"avg_mbps":7.75,"dur_s":40,"obs":4,"flow_id":1},{"mbps":15.0,"avg_mbps":9.2,"dur_s":50,"obs":5,"flow_id":1}]},{"flow_id":2,"observations":[{"mbps":0.7,"avg_mbps":0.7,"dur_s":30,"obs":3,"flow_id":2},{"mbps":0.7,"avg_mbps":0.7,"dur_s":40,"obs":4,"flow_id":2},{"mbps":0.7,"avg_mbps":0.7,"dur_s":50,"obs":5,"flow_id":2}]}]
+Reply JSON: {"decisions":[{"flow_id":<int>,"check_mbps":"<value> vs 8 -> ABOVE|BELOW","check_dur":"<value> vs 15 -> ABOVE|BELOW","both_met":<true|false>,"action":"allow|mark","confidence":<0-1>,"justification":"<reason>"}],"summary":"<status>"}

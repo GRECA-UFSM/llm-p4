@@ -1,0 +1,27 @@
+{
+    "experiment_id": "elephant_flow_case_study_1",
+    "policy_name": "conservative_elephant_detection",
+    "goal": "Identify sustained UDP elephant flows and mitigate them with DSCP marking.",
+    "allowed_actions": ["allow", "mark"],
+    "forbidden_actions": ["drop"],
+    "default_on_uncertainty": "allow",
+    "throughput_threshold_mbps": 8,
+    "duration_threshold_s": 15,
+    "telemetry_interval_s": 10,
+    "operational_cycles": 10,
+    "rules": [
+        "A flow must only be marked if avg_mbps > throughput_threshold AND dur_s > duration_threshold. BOTH conditions must be true simultaneously.",
+        "If dur_s <= duration_threshold, the answer MUST be allow, regardless of how high the throughput is.",
+        "Short bursts, transient spikes, or brief high-throughput periods are NOT elephant flows and must remain allow.",
+        "When temporal evidence is insufficient (few observations, short duration), choose allow.",
+        "Do not use drop in this experiment under any circumstance.",
+        "If the current policy for a flow is already mark and telemetry remains consistent with a sustained elephant flow, keep mark.",
+        "In case of doubt, ambiguity, or borderline values, always prefer allow.",
+        "Prioritize avoiding false positives over achieving fast detection."
+    ],
+    "confidence_guidance": {
+        "high_0.9_to_1.0": "avg_mbps clearly above threshold AND dur_s clearly above duration_threshold AND multiple consistent observations",
+        "medium_0.7_to_0.9": "Both thresholds exceeded but with moderate number of observations",
+        "low_below_0.7": "Conditions only partially met or insufficient temporal evidence — should be allow"
+    }
+}

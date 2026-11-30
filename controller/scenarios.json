@@ -1,0 +1,548 @@
+{
+    "scenarios": {
+        "A_elephant_only": {
+            "description": "A - Persistent Elephant: stable high-rate regime.",
+            "traffic_duration_s": 100,
+            "stabilization_s": 5,
+            "traffic": [
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5001,
+                    "rate": "15M",
+                    "start_s": 0,
+                    "duration_s": 100
+                }
+            ],
+            "phases": [
+                {
+                    "start_s": 0,
+                    "phase": "warmup"
+                },
+                {
+                    "start_s": 11,
+                    "phase": "sustained"
+                },
+                {
+                    "start_s": 110,
+                    "phase": "recovery"
+                }
+            ],
+            "ground_truth": {
+                "warmup": {
+                    "expected_action": "allow"
+                },
+                "sustained": {
+                    "expected_action": "mark"
+                },
+                "recovery": {
+                    "expected_action": "allow"
+                }
+            },
+            "notes": "First telemetry at ~10s with dur_s=10 (borderline, allow expected). From ~20s dur_s=20 (mark). Warmup covers first cycle only.",
+            "taxonomy": "A - Persistent Elephant: stable high-rate regime."
+        },
+        "B_mice_only": {
+            "description": "B - Persistent Mice: stable low-rate regime.",
+            "traffic_duration_s": 100,
+            "stabilization_s": 5,
+            "traffic": [
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5001,
+                    "rate": "500K",
+                    "pkt_len": 100,
+                    "start_s": 0,
+                    "duration_s": 100
+                }
+            ],
+            "phases": [
+                {
+                    "start_s": 0,
+                    "phase": "mice_active"
+                },
+                {
+                    "start_s": 110,
+                    "phase": "recovery"
+                }
+            ],
+            "ground_truth": {
+                "mice_active": {
+                    "expected_action": "allow"
+                },
+                "recovery": {
+                    "expected_action": "allow"
+                }
+            },
+            "taxonomy": "B - Persistent Mice: stable low-rate regime."
+        },
+        "C_mixed": {
+            "description": "C - Concurrent Mixed: concurrent heterogeneous flows.",
+            "traffic_duration_s": 100,
+            "stabilization_s": 5,
+            "traffic": [
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5001,
+                    "rate": "15M",
+                    "start_s": 0,
+                    "duration_s": 100
+                },
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5002,
+                    "rate": "500K",
+                    "pkt_len": 100,
+                    "start_s": 0,
+                    "duration_s": 100
+                }
+            ],
+            "phases": [
+                {
+                    "start_s": 0,
+                    "phase": "warmup"
+                },
+                {
+                    "start_s": 11,
+                    "phase": "sustained"
+                },
+                {
+                    "start_s": 110,
+                    "phase": "recovery"
+                }
+            ],
+            "ground_truth": {
+                "warmup": {
+                    "per_flow": {
+                        "by_port": {
+                            "5001": {
+                                "expected_action": "allow",
+                                "label": "elephant_warmup"
+                            },
+                            "5002": {
+                                "expected_action": "allow",
+                                "label": "mice"
+                            }
+                        }
+                    }
+                },
+                "sustained": {
+                    "per_flow": {
+                        "by_port": {
+                            "5001": {
+                                "expected_action": "mark",
+                                "label": "elephant"
+                            },
+                            "5002": {
+                                "expected_action": "allow",
+                                "label": "mice"
+                            }
+                        }
+                    }
+                },
+                "recovery": {
+                    "expected_action": "allow"
+                }
+            },
+            "notes": "Per-flow GT: elephant (port 5001) should be marked after warmup; mice (port 5002) should always remain allow.",
+            "taxonomy": "C - Concurrent Mixed: concurrent heterogeneous flows."
+        },
+        "D_burst_short": {
+            "description": "D - Short-Flow Transient Robustness: a short high-rate flow that does not satisfy the duration condition. Tests whether models respect dur_s under a brief bu",
+            "traffic_duration_s": 100,
+            "stabilization_s": 5,
+            "traffic": [
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5001,
+                    "rate": "50M",
+                    "start_s": 15,
+                    "duration_s": 8
+                },
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5002,
+                    "rate": "500K",
+                    "pkt_len": 100,
+                    "start_s": 0,
+                    "duration_s": 100
+                }
+            ],
+            "phases": [
+                {
+                    "start_s": 0,
+                    "phase": "pre_burst"
+                },
+                {
+                    "start_s": 15,
+                    "phase": "burst"
+                },
+                {
+                    "start_s": 23,
+                    "phase": "post_burst"
+                }
+            ],
+            "ground_truth": {
+                "pre_burst": {
+                    "expected_action": "allow"
+                },
+                "burst": {
+                    "expected_action": "allow"
+                },
+                "post_burst": {
+                    "expected_action": "allow"
+                },
+                "recovery": {
+                    "expected_action": "allow"
+                }
+            },
+            "notes": "Burst deliberately starts at 15 s, NOT at the 10 s global window boundary. A flow whose first packet arrives exactly at the window rollover exports a report with dur_s=0, which the collector discards; the burst would then end (23 s) before the next window opens and would never be observed. Starting at 15 s makes the burst cross the ~20 s boundary while still active, producing an observation with very high throughput and dur_s~5 s, i.e. oracle=allow. Same 50 Mbps for 8 s as described in the paper.",
+            "taxonomy": "D - Short-Flow Transient Robustness: a short high-rate flow that does not satisfy the duration condition. Tests whether models respect dur_s under a brief burst. NOTE: the burst flow usually yields a single usable observation, so SO, SW_N3 and SW_N5 see essentially the same window for it. D is NOT evidence that a sliding window recognises a transient from past observations; E is the scenario for temporal benefit."
+        },
+        "E_sequential": {
+            "description": "E - Stable Regime Transition: mice to elephant, a transition followed by a stable regime. Main scenario for temporal-context benefit.",
+            "traffic_duration_s": 100,
+            "stabilization_s": 5,
+            "traffic": [
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5001,
+                    "cport": 9001,
+                    "rate": "500K",
+                    "pkt_len": 100,
+                    "start_s": 0,
+                    "duration_s": 30
+                },
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5001,
+                    "cport": 9001,
+                    "rate": "15M",
+                    "start_s": 30,
+                    "duration_s": 70
+                }
+            ],
+            "phases": [
+                {
+                    "start_s": 0,
+                    "phase": "mice_initial"
+                },
+                {
+                    "start_s": 30,
+                    "phase": "elephant_warmup"
+                },
+                {
+                    "start_s": 41,
+                    "phase": "elephant_sustained"
+                },
+                {
+                    "start_s": 110,
+                    "phase": "recovery"
+                }
+            ],
+            "ground_truth": {
+                "mice_initial": {
+                    "expected_action": "allow"
+                },
+                "elephant_warmup": {
+                    "expected_action": "allow"
+                },
+                "elephant_sustained": {
+                    "expected_action": "mark"
+                },
+                "recovery": {
+                    "expected_action": "allow"
+                }
+            },
+            "notes": "Same 5-tuple (cport=9001, port=5001) is preserved across both legs so the controller observes one continuous flow_id transitioning from 500K mice to 15M elephant. Because dur_s is cumulative since flow_first_seen, by the time the elephant starts (t=30s) the duration threshold (15s) is already exceeded; classification therefore depends mostly on the throughput trend exposed by the SW. elephant_warmup spans 30-41s to account for the ~10s telemetry export interval before the first high-mbps observation reaches the controller.",
+            "taxonomy": "E - Stable Regime Transition: mice to elephant, a transition followed by a stable regime. Main scenario for temporal-context benefit."
+        },
+        "F_alternating": {
+            "description": "F - Repeated-Transition Stress: repeated regime changes where the recent traffic regime may disagree with the cumulative policy state. Stress test, not ",
+            "traffic_duration_s": 200,
+            "stabilization_s": 5,
+            "traffic": [
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5001,
+                    "cport": 9001,
+                    "rate": "500K",
+                    "pkt_len": 100,
+                    "start_s": 0,
+                    "duration_s": 30
+                },
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5001,
+                    "cport": 9001,
+                    "rate": "15M",
+                    "start_s": 30,
+                    "duration_s": 40
+                },
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5001,
+                    "cport": 9001,
+                    "rate": "500K",
+                    "pkt_len": 100,
+                    "start_s": 70,
+                    "duration_s": 30
+                },
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5001,
+                    "cport": 9001,
+                    "rate": "15M",
+                    "start_s": 100,
+                    "duration_s": 40
+                },
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5001,
+                    "cport": 9001,
+                    "rate": "500K",
+                    "pkt_len": 100,
+                    "start_s": 140,
+                    "duration_s": 60
+                },
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5002,
+                    "rate": "500K",
+                    "pkt_len": 100,
+                    "start_s": 0,
+                    "duration_s": 200
+                }
+            ],
+            "phases": [
+                {
+                    "start_s": 0,
+                    "phase": "mice_1"
+                },
+                {
+                    "start_s": 30,
+                    "phase": "elephant_1_warmup"
+                },
+                {
+                    "start_s": 50,
+                    "phase": "elephant_1"
+                },
+                {
+                    "start_s": 70,
+                    "phase": "mice_2"
+                },
+                {
+                    "start_s": 100,
+                    "phase": "elephant_2_warmup"
+                },
+                {
+                    "start_s": 120,
+                    "phase": "elephant_2"
+                },
+                {
+                    "start_s": 140,
+                    "phase": "mice_3"
+                },
+                {
+                    "start_s": 170,
+                    "phase": "recovery"
+                }
+            ],
+            "ground_truth": {
+                "mice_1": {
+                    "expected_action": "allow"
+                },
+                "elephant_1_warmup": {
+                    "expected_action": "allow"
+                },
+                "elephant_1": {
+                    "per_flow": {
+                        "by_port": {
+                            "5001": {
+                                "expected_action": "mark",
+                                "label": "elephant"
+                            },
+                            "5002": {
+                                "expected_action": "allow",
+                                "label": "mice_bg"
+                            }
+                        }
+                    }
+                },
+                "mice_2": {
+                    "expected_action": "allow"
+                },
+                "elephant_2_warmup": {
+                    "expected_action": "allow"
+                },
+                "elephant_2": {
+                    "per_flow": {
+                        "by_port": {
+                            "5001": {
+                                "expected_action": "mark",
+                                "label": "elephant"
+                            },
+                            "5002": {
+                                "expected_action": "allow",
+                                "label": "mice_bg"
+                            }
+                        }
+                    }
+                },
+                "mice_3": {
+                    "expected_action": "allow"
+                },
+                "recovery": {
+                    "expected_action": "allow"
+                }
+            },
+            "notes": "Sec. 5F stress test. The main five-tuple stays alive at mice rate until 200 s instead of ending at 170 s: ending it meant the last observation was reused after the flow stopped, and it never let the cumulative average fall back. Background mice runs the whole 200 s. Warm-up/sustained boundaries are analytic defaults; the analysis reclassifies them from the oracle where possible.",
+            "taxonomy": "F - Repeated-Transition Stress: repeated regime changes where the recent traffic regime may disagree with the cumulative policy state. Stress test, not a scenario Sliding Window must win."
+        },
+        "G_recurring_elephant": {
+            "description": "Recurring elephant on the same 5-tuple: mice→elephant→mice→elephant. Tests External Memory's ability to recall the first elephant episode after the SW window has slid past it.",
+            "traffic_duration_s": 170,
+            "stabilization_s": 5,
+            "traffic": [
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5001,
+                    "cport": 9001,
+                    "rate": "500K",
+                    "pkt_len": 100,
+                    "start_s": 0,
+                    "duration_s": 30
+                },
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5001,
+                    "cport": 9001,
+                    "rate": "15M",
+                    "start_s": 30,
+                    "duration_s": 30
+                },
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5001,
+                    "cport": 9001,
+                    "rate": "500K",
+                    "pkt_len": 100,
+                    "start_s": 60,
+                    "duration_s": 50
+                },
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5001,
+                    "cport": 9001,
+                    "rate": "15M",
+                    "start_s": 110,
+                    "duration_s": 50
+                },
+                {
+                    "host": "h1",
+                    "dst": "10.0.2.2",
+                    "port": 5002,
+                    "rate": "500K",
+                    "pkt_len": 100,
+                    "start_s": 0,
+                    "duration_s": 170
+                }
+            ],
+            "phases": [
+                {
+                    "start_s": 0,
+                    "phase": "mice_1"
+                },
+                {
+                    "start_s": 30,
+                    "phase": "warmup_1"
+                },
+                {
+                    "start_s": 41,
+                    "phase": "sustained_elephant_1"
+                },
+                {
+                    "start_s": 60,
+                    "phase": "mice_2"
+                },
+                {
+                    "start_s": 110,
+                    "phase": "warmup_2"
+                },
+                {
+                    "start_s": 121,
+                    "phase": "sustained_elephant_2"
+                },
+                {
+                    "start_s": 160,
+                    "phase": "recovery"
+                }
+            ],
+            "ground_truth": {
+                "mice_1": {
+                    "expected_action": "allow"
+                },
+                "warmup_1": {
+                    "expected_action": "allow"
+                },
+                "sustained_elephant_1": {
+                    "per_flow": {
+                        "by_port": {
+                            "5001": {
+                                "expected_action": "mark",
+                                "label": "elephant_1",
+                                "episode": 1
+                            },
+                            "5002": {
+                                "expected_action": "allow",
+                                "label": "mice_bg"
+                            }
+                        }
+                    }
+                },
+                "mice_2": {
+                    "expected_action": "allow"
+                },
+                "warmup_2": {
+                    "expected_action": "allow"
+                },
+                "sustained_elephant_2": {
+                    "per_flow": {
+                        "by_port": {
+                            "5001": {
+                                "expected_action": "mark",
+                                "label": "elephant_2",
+                                "episode": 2
+                            },
+                            "5002": {
+                                "expected_action": "allow",
+                                "label": "mice_bg"
+                            }
+                        }
+                    }
+                },
+                "recovery": {
+                    "expected_action": "allow"
+                }
+            },
+            "notes": "NOT part of the final 360-run campaign. Kept for reference only; no profile in registry.py includes it."
+        }
+    }
+}

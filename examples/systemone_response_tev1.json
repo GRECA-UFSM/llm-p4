@@ -1,0 +1,27 @@
+{
+  "model": "tev1:4b",
+  "answers": {
+    "q000": {
+      "type": "choice",
+      "choice": "mark",
+      "probabilities": {
+        "allow": 0.02,
+        "mark": 0.98
+      },
+      "confidence": 0.93
+    },
+    "q001": {
+      "type": "choice",
+      "choice": "allow",
+      "probabilities": {
+        "allow": 0.99,
+        "mark": 0.01
+      },
+      "confidence": 0.97
+    }
+  },
+  "usage": {
+    "input_tokens": 512,
+    "output_tokens": 4
+  }
+}

@@ -1,0 +1,61 @@
+model,serialization,configuration,scenario,candidate_accuracy
+granite4:3b,AF,Granite 3B — AF,A_elephant_only,0.5926
+granite4:3b,AF,Granite 3B — AF,B_mice_only,1.0
+granite4:3b,AF,Granite 3B — AF,C_mixed,1.0
+granite4:3b,RF,Granite 3B — RF,A_elephant_only,1.0
+granite4:3b,RF,Granite 3B — RF,B_mice_only,1.0
+granite4:3b,RF,Granite 3B — RF,C_mixed,1.0
+ministral-3:3b,AF,Ministral 3B — AF,A_elephant_only,0.4444
+ministral-3:3b,AF,Ministral 3B — AF,B_mice_only,1.0
+ministral-3:3b,AF,Ministral 3B — AF,C_mixed,1.0
+ministral-3:3b,RF,Ministral 3B — RF,A_elephant_only,1.0
+ministral-3:3b,RF,Ministral 3B — RF,B_mice_only,1.0
+ministral-3:3b,RF,Ministral 3B — RF,C_mixed,1.0
+nimble:9b,NA,Nimble 9B,A_elephant_only,1.0
+nimble:9b,NA,Nimble 9B,B_mice_only,1.0
+nimble:9b,NA,Nimble 9B,C_mixed,0.9815
+qwen3.5:2b,AF,Qwen3.5-2B — AF,A_elephant_only,1.0
+qwen3.5:2b,AF,Qwen3.5-2B — AF,B_mice_only,1.0
+qwen3.5:2b,AF,Qwen3.5-2B — AF,C_mixed,1.0
+qwen3.5:2b,RF,Qwen3.5-2B — RF,A_elephant_only,1.0
+qwen3.5:2b,RF,Qwen3.5-2B — RF,B_mice_only,1.0
+qwen3.5:2b,RF,Qwen3.5-2B — RF,C_mixed,1.0
+qwen3.5:4b,AF,Qwen3.5-4B — AF,A_elephant_only,1.0
+qwen3.5:4b,AF,Qwen3.5-4B — AF,B_mice_only,0.7407
+qwen3.5:4b,AF,Qwen3.5-4B — AF,C_mixed,1.0
+qwen3.5:4b,RF,Qwen3.5-4B — RF,A_elephant_only,1.0
+qwen3.5:4b,RF,Qwen3.5-4B — RF,B_mice_only,1.0
+qwen3.5:4b,RF,Qwen3.5-4B — RF,C_mixed,1.0
+tev1:4b,NA,Tev 4B,A_elephant_only,1.0
+tev1:4b,NA,Tev 4B,B_mice_only,1.0
+tev1:4b,NA,Tev 4B,C_mixed,0.9444
+granite4:3b,AF,Granite 3B — AF,D_burst_short,0.9
+granite4:3b,AF,Granite 3B — AF,E_sequential,0.8889
+granite4:3b,AF,Granite 3B — AF,F_alternating,0.9912
+granite4:3b,RF,Granite 3B — RF,D_burst_short,1.0
+granite4:3b,RF,Granite 3B — RF,E_sequential,1.0
+granite4:3b,RF,Granite 3B — RF,F_alternating,0.9298
+ministral-3:3b,AF,Ministral 3B — AF,D_burst_short,1.0
+ministral-3:3b,AF,Ministral 3B — AF,E_sequential,0.5926
+ministral-3:3b,AF,Ministral 3B — AF,F_alternating,0.7895
+ministral-3:3b,RF,Ministral 3B — RF,D_burst_short,1.0
+ministral-3:3b,RF,Ministral 3B — RF,E_sequential,1.0
+ministral-3:3b,RF,Ministral 3B — RF,F_alternating,0.9825
+nimble:9b,NA,Nimble 9B,D_burst_short,1.0
+nimble:9b,NA,Nimble 9B,E_sequential,0.8889
+nimble:9b,NA,Nimble 9B,F_alternating,0.8421
+qwen3.5:2b,AF,Qwen3.5-2B — AF,D_burst_short,1.0
+qwen3.5:2b,AF,Qwen3.5-2B — AF,E_sequential,1.0
+qwen3.5:2b,AF,Qwen3.5-2B — AF,F_alternating,1.0
+qwen3.5:2b,RF,Qwen3.5-2B — RF,D_burst_short,1.0
+qwen3.5:2b,RF,Qwen3.5-2B — RF,E_sequential,1.0
+qwen3.5:2b,RF,Qwen3.5-2B — RF,F_alternating,1.0
+qwen3.5:4b,AF,Qwen3.5-4B — AF,D_burst_short,0.7667
+qwen3.5:4b,AF,Qwen3.5-4B — AF,E_sequential,0.8889
+qwen3.5:4b,AF,Qwen3.5-4B — AF,F_alternating,0.7807
+qwen3.5:4b,RF,Qwen3.5-4B — RF,D_burst_short,1.0
+qwen3.5:4b,RF,Qwen3.5-4B — RF,E_sequential,1.0
+qwen3.5:4b,RF,Qwen3.5-4B — RF,F_alternating,1.0
+tev1:4b,NA,Tev 4B,D_burst_short,1.0
+tev1:4b,NA,Tev 4B,E_sequential,1.0
+tev1:4b,NA,Tev 4B,F_alternating,0.9298

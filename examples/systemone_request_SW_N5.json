@@ -1,0 +1,106 @@
+{
+  "model": "tev1:4b",
+  "state": {
+    "flows": [
+      {
+        "flow_id": "1",
+        "observations": [
+          {
+            "flow_id": "1",
+            "mbps": 0.5,
+            "avg_mbps": 0.5,
+            "dur_s": 10,
+            "obs": 1
+          },
+          {
+            "flow_id": "1",
+            "mbps": 0.5,
+            "avg_mbps": 0.5,
+            "dur_s": 20,
+            "obs": 2
+          },
+          {
+            "flow_id": "1",
+            "mbps": 15.0,
+            "avg_mbps": 5.33,
+            "dur_s": 30,
+            "obs": 3
+          },
+          {
+            "flow_id": "1",
+            "mbps": 15.0,
+            "avg_mbps": 7.75,
+            "dur_s": 40,
+            "obs": 4
+          },
+          {
+            "flow_id": "1",
+            "mbps": 15.0,
+            "avg_mbps": 9.2,
+            "dur_s": 50,
+            "obs": 5
+          }
+        ]
+      },
+      {
+        "flow_id": "2",
+        "observations": [
+          {
+            "flow_id": "2",
+            "mbps": 0.7,
+            "avg_mbps": 0.7,
+            "dur_s": 10,
+            "obs": 1
+          },
+          {
+            "flow_id": "2",
+            "mbps": 0.7,
+            "avg_mbps": 0.7,
+            "dur_s": 20,
+            "obs": 2
+          },
+          {
+            "flow_id": "2",
+            "mbps": 0.7,
+            "avg_mbps": 0.7,
+            "dur_s": 30,
+            "obs": 3
+          },
+          {
+            "flow_id": "2",
+            "mbps": 0.7,
+            "avg_mbps": 0.7,
+            "dur_s": 40,
+            "obs": 4
+          },
+          {
+            "flow_id": "2",
+            "mbps": 0.7,
+            "avg_mbps": 0.7,
+            "dur_s": 50,
+            "obs": 5
+          }
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "q000": {
+      "type": "choice",
+      "instructions": "Select the traffic-treatment action required for flow_id 1. The decision applies to the latest observation in that flow's observations list. Earlier observations are temporal context. Apply the fixed policy exactly. Threshold comparisons are strict.",
+      "criteria": {
+        "allow": "Select allow when avg_mbps is less than or equal to 8 Mbps OR dur_s is less than or equal to 15 seconds for the latest observation. Equality to either threshold means allow.",
+        "mark": "Select mark only when avg_mbps is greater than 8 Mbps AND dur_s is greater than 15 seconds for the latest observation."
+      }
+    },
+    "q001": {
+      "type": "choice",
+      "instructions": "Select the traffic-treatment action required for flow_id 2. The decision applies to the latest observation in that flow's observations list. Earlier observations are temporal context. Apply the fixed policy exactly. Threshold comparisons are strict.",
+      "criteria": {
+        "allow": "Select allow when avg_mbps is less than or equal to 8 Mbps OR dur_s is less than or equal to 15 seconds for the latest observation. Equality to either threshold means allow.",
+        "mark": "Select mark only when avg_mbps is greater than 8 Mbps AND dur_s is greater than 15 seconds for the latest observation."
+      }
+    }
+  },
+  "keep_alive": "10m"
+}

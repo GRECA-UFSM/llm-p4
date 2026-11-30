@@ -1,0 +1,9 @@
+model,serialization,n_decisions,valid_json_rate,schema_valid_rate,field_order_compliance_rate,truncated_rate
+granite4:3b,AF,621,1.0,1.0,1.0,0.0
+granite4:3b,RF,621,1.0,1.0,1.0,0.0
+ministral-3:3b,AF,621,0.9984,0.9984,1.0,0.0
+ministral-3:3b,RF,621,1.0,1.0,1.0,0.0
+qwen3.5:2b,AF,621,0.9823,0.9823,1.0,0.0064
+qwen3.5:2b,RF,621,1.0,1.0,1.0,0.0
+qwen3.5:4b,AF,621,1.0,0.9984,0.9984,0.0
+qwen3.5:4b,RF,621,1.0,1.0,1.0,0.0

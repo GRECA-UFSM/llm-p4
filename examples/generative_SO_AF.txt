@@ -1,0 +1,13 @@
+=== SYSTEM ===
+You enforce operator policy on flow telemetry. For each flow, check avg_mbps and dur_s against thresholds:
+- avg_mbps must be ABOVE 8 Mbps (e.g. 15.0 is above, 0.7 is NOT above)
+- dur_s must be ABOVE 15 seconds
+- ONLY if BOTH conditions are true: action=mark
+- If EITHER condition is false: action=allow
+Only actions: allow or mark. Never drop. Reply JSON only.
+
+=== USER ===
+Apply the operator policy. Evaluate each flow against thresholds: avg_mbps>8 AND dur_s>15 → mark. Otherwise → allow. If dur_s<=15 → always allow. If unsure → allow.
+Telemetry:
+[{"flow_id":1,"observations":[{"mbps":15.0,"avg_mbps":9.2,"dur_s":50,"obs":5,"flow_id":1}]},{"flow_id":2,"observations":[{"mbps":0.7,"avg_mbps":0.7,"dur_s":50,"obs":5,"flow_id":2}]}]
+Reply JSON: {"decisions":[{"flow_id":<int>,"action":"allow|mark","confidence":<0-1>,"justification":"<reason>"}],"summary":"<status>"}

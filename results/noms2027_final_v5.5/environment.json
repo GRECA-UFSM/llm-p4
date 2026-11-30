@@ -1,0 +1,129 @@
+{
+  "collected_at_utc": "2026-11-15T13:47:36.335379+00:00",
+  "host": {
+    "hostname": "p4dev",
+    "os": "Linux",
+    "release": "6.17.0-20-generic",
+    "machine": "x86_64",
+    "python": "3.12.3",
+    "cpu_model": "Intel(R) Core(TM) i5-14600KF",
+    "cpu_count": 10,
+    "ram_total": "31Gi"
+  },
+  "inference_host": {
+    "collected_at_utc": "2026-11-08T17:25:26.7639393Z",
+    "hostname": "DESKTOP-4EUHDGD",
+    "os": "Microsoft Windows 11 Pro 10.0.26200",
+    "cpu_model": "Intel(R) Core(TM) i5-14600KF",
+    "cpu_count": 20,
+    "ram_total": "127.8G"
+  },
+  "gpu": {
+    "nvidia_smi": "NVIDIA GeForce RTX 5070 Ti, GPU-daef1b61-b42f-13cd-5229-eea66091a4a0, 16303 MiB, 610.88",
+    "cuda_from_driver": "CUDA UMD Version: 13.3",
+    "source": "host_env.json"
+  },
+  "ollama": {
+    "version": "0.40.15",
+    "url": "http://10.0.2.2:11434",
+    "running": {
+      "models": [
+        {
+          "name": "nimble:9b",
+          "model": "nimble:9b",
+          "size": 9709121699,
+          "digest": "6aa3fde96874d5d9f03306e795016e232610aaa5f19efcb107bf9311c712ccd9",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "9.0B",
+            "quantization_level": "Q8_0"
+          },
+          "expires_at": "2026-11-15T10:56:53.778581-03:00",
+          "size_vram": 9709121699,
+          "context_length": 8194,
+          "runner": "llamacpp"
+        }
+      ]
+    }
+  },
+  "models": {
+    "qwen3.5:2b": {
+      "present": true,
+      "digest": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+      "size": 2683396812,
+      "modified_at": "2026-11-08T13:30:34.8840887-03:00",
+      "parameter_size": "1.9B",
+      "quantization_level": "Q8_0",
+      "family": "qwen35",
+      "context_length": 262144
+    },
+    "qwen3.5:4b": {
+      "present": true,
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "size": 3324173934,
+      "modified_at": "2026-11-08T13:35:24.1068912-03:00",
+      "parameter_size": "4.2B",
+      "quantization_level": "Q4_K_M",
+      "family": "qwen35",
+      "context_length": 262144
+    },
+    "ministral-3:3b": {
+      "present": true,
+      "digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+      "size": 2953840808,
+      "modified_at": "2026-11-08T13:39:44.5500699-03:00",
+      "parameter_size": "3.8B",
+      "quantization_level": "Q4_K_M",
+      "family": "mistral3",
+      "context_length": 262144
+    },
+    "granite4:3b": {
+      "present": true,
+      "digest": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+      "size": 2099521385,
+      "modified_at": "2026-11-08T13:42:48.906499-03:00",
+      "parameter_size": "3.4B",
+      "quantization_level": "Q4_K_M",
+      "family": "granite",
+      "context_length": 131072
+    },
+    "tev1:4b": {
+      "present": true,
+      "digest": "7954dce22bc6c29c3b119656207681d12cb34434fed7caa086bfbc919bef0740",
+      "size": 4610594686,
+      "modified_at": "2026-11-08T13:49:58.6594669-03:00",
+      "parameter_size": "4.3B",
+      "quantization_level": "Q8_0",
+      "family": "qwen35",
+      "context_length": 262144
+    },
+    "nimble:9b": {
+      "present": true,
+      "digest": "6aa3fde96874d5d9f03306e795016e232610aaa5f19efcb107bf9311c712ccd9",
+      "size": 9527504198,
+      "modified_at": "2026-11-08T14:03:40.2976102-03:00",
+      "parameter_size": "9.0B",
+      "quantization_level": "Q8_0",
+      "family": "qwen35",
+      "context_length": 262144
+    }
+  },
+  "code": {
+    "git_commit": null,
+    "git_dirty": false,
+    "git_branch": null,
+    "code_config_hash": "3b6dea3d1e5cb8e4121dedd99990d6a49ba4f03cb64f6518b25e96d7af79b362"
+  },
+  "config": {
+    "scenarios_sha256": "b20f143b4232bdd58b4a6f0856cf2a3579404b895cf178134c9109ed6d592712",
+    "operator_policy_sha256": "927e94b690decedf97981f0c5a4fff22b94417e9530b66e65259cefeebeb019e",
+    "p4_sha256": "da4cc5c507028d18854caa5b3966062fe47e9593b96577c56172fbffbff765c4",
+    "code_config_hash": "3b6dea3d1e5cb8e4121dedd99990d6a49ba4f03cb64f6518b25e96d7af79b362"
+  },
+  "environment_fingerprint": "abb3998ac3c67508"
+}

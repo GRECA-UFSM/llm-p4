@@ -1,0 +1,41 @@
+model,serialization,configuration,scenario,strategy,so_accuracy,strategy_accuracy,delta_accuracy_pp
+granite4:3b,AF,Granite 3B — AF,E_sequential,SW_N3,0.8889,0.7778,-11.109999999999998
+granite4:3b,AF,Granite 3B — AF,E_sequential,SW_N5,0.8889,0.7037,-18.520000000000003
+granite4:3b,RF,Granite 3B — RF,E_sequential,SW_N3,1.0,1.0,0.0
+granite4:3b,RF,Granite 3B — RF,E_sequential,SW_N5,1.0,1.0,0.0
+ministral-3:3b,AF,Ministral 3B — AF,E_sequential,SW_N3,0.5926,0.8519,25.929999999999996
+ministral-3:3b,AF,Ministral 3B — AF,E_sequential,SW_N5,0.5926,0.9259,33.32999999999999
+ministral-3:3b,RF,Ministral 3B — RF,E_sequential,SW_N3,1.0,0.963,-3.7000000000000033
+ministral-3:3b,RF,Ministral 3B — RF,E_sequential,SW_N5,1.0,1.0,0.0
+qwen3.5:2b,AF,Qwen3.5-2B — AF,E_sequential,SW_N3,1.0,1.0,0.0
+qwen3.5:2b,AF,Qwen3.5-2B — AF,E_sequential,SW_N5,1.0,0.9259,-7.4100000000000055
+qwen3.5:2b,RF,Qwen3.5-2B — RF,E_sequential,SW_N3,1.0,0.7778,-22.219999999999995
+qwen3.5:2b,RF,Qwen3.5-2B — RF,E_sequential,SW_N5,1.0,0.9259,-7.4100000000000055
+qwen3.5:4b,AF,Qwen3.5-4B — AF,E_sequential,SW_N3,0.8889,0.963,7.409999999999995
+qwen3.5:4b,AF,Qwen3.5-4B — AF,E_sequential,SW_N5,0.8889,1.0,11.109999999999998
+qwen3.5:4b,RF,Qwen3.5-4B — RF,E_sequential,SW_N3,1.0,1.0,0.0
+qwen3.5:4b,RF,Qwen3.5-4B — RF,E_sequential,SW_N5,1.0,1.0,0.0
+tev1:4b,NA,Tev 4B,E_sequential,SW_N3,1.0,0.963,-3.7000000000000033
+tev1:4b,NA,Tev 4B,E_sequential,SW_N5,1.0,0.8889,-11.109999999999998
+nimble:9b,NA,Nimble 9B,E_sequential,SW_N3,0.8889,0.8889,0.0
+nimble:9b,NA,Nimble 9B,E_sequential,SW_N5,0.8889,0.9259,3.699999999999992
+granite4:3b,AF,Granite 3B — AF,F_alternating,SW_N3,0.9912,0.9386,-5.259999999999998
+granite4:3b,AF,Granite 3B — AF,F_alternating,SW_N5,0.9912,0.7982,-19.299999999999994
+granite4:3b,RF,Granite 3B — RF,F_alternating,SW_N3,0.9298,0.9386,0.880000000000003
+granite4:3b,RF,Granite 3B — RF,F_alternating,SW_N5,0.9298,0.9298,0.0
+ministral-3:3b,AF,Ministral 3B — AF,F_alternating,SW_N3,0.7895,0.9035,11.399999999999999
+ministral-3:3b,AF,Ministral 3B — AF,F_alternating,SW_N5,0.7895,0.9386,14.91
+ministral-3:3b,RF,Ministral 3B — RF,F_alternating,SW_N3,0.9825,0.886,-9.650000000000002
+ministral-3:3b,RF,Ministral 3B — RF,F_alternating,SW_N5,0.9825,0.9737,-0.880000000000003
+qwen3.5:2b,AF,Qwen3.5-2B — AF,F_alternating,SW_N3,1.0,0.7105,-28.95
+qwen3.5:2b,AF,Qwen3.5-2B — AF,F_alternating,SW_N5,1.0,0.7632,-23.68
+qwen3.5:2b,RF,Qwen3.5-2B — RF,F_alternating,SW_N3,1.0,0.7982,-20.18
+qwen3.5:2b,RF,Qwen3.5-2B — RF,F_alternating,SW_N5,1.0,0.8684,-13.160000000000005
+qwen3.5:4b,AF,Qwen3.5-4B — AF,F_alternating,SW_N3,0.7807,0.7368,-4.3899999999999935
+qwen3.5:4b,AF,Qwen3.5-4B — AF,F_alternating,SW_N5,0.7807,0.8509,7.020000000000004
+qwen3.5:4b,RF,Qwen3.5-4B — RF,F_alternating,SW_N3,1.0,0.9561,-4.390000000000005
+qwen3.5:4b,RF,Qwen3.5-4B — RF,F_alternating,SW_N5,1.0,0.9649,-3.510000000000002
+tev1:4b,NA,Tev 4B,F_alternating,SW_N3,0.9298,0.9474,1.760000000000006
+tev1:4b,NA,Tev 4B,F_alternating,SW_N5,0.9298,0.8333,-9.649999999999991
+nimble:9b,NA,Nimble 9B,F_alternating,SW_N3,0.8421,0.8772,3.510000000000002
+nimble:9b,NA,Nimble 9B,F_alternating,SW_N5,0.8421,0.9035,6.140000000000001
